@@ -37,7 +37,7 @@ function chips(){
 }
 function renderSummary(){const s=states[mode];let entries=[['situation',s.situation],['feel',s.feel],['q0',s.help],['q1',s.delay===null?'':tr('d'+s.delay)],['q2',[...s.values.map(i=>tr('values')[i]),s.ownValue].filter(Boolean).join(' · ')],['action'+mode,s.action]];if(mode===1)entries.push(['draftLabel',s.draft]);$('#summaryList').replaceChildren();for(const [k,v]of entries){let dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=tr(k);dd.textContent=v||tr('empty');$('#summaryList').append(dt,dd)}}
 function render(focus=false){
- document.documentElement.lang=lang;document.title=tr('title')+' | '+tr('company');
+ document.documentElement.lang=lang;document.title=tr('title');
  $$('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));$$('[data-ph]').forEach(e=>e.placeholder=tr(e.dataset.ph));
  $('#helpPrompt').textContent=tr('help'+mode);$('#urgentPrompt').textContent=tr('urgent'+mode);$('#actionLabel').textContent=tr('action'+mode);$('#action').placeholder=tr('actionPH'+mode);$('#draftWrap').hidden=mode!==1;
  $$('[data-field]').forEach(e=>e.value=states[mode][e.dataset.field]);$$('[data-global]').forEach(e=>e.value=notes[e.dataset.global]);
